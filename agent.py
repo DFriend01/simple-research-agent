@@ -20,8 +20,8 @@ Incorporate the feedback fully, ensure all key themes are covered, and maintain 
 academic tone throughout. The final report should be comprehensive and well-structured."""
 
 MODEL_MAP = {
-    "Claude": "anthropic:claude-sonnet-4-20250514",
     "OpenAI": "openai:o4-mini-2025-04-16",
+    "Claude": "anthropic:claude-sonnet-4-20250514",
     "Gemini": "google:gemini-2.0-flash",
 }
 
