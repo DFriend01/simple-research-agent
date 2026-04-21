@@ -1,0 +1,5 @@
+arxiv
+aisuite[all]
+streamlit
+pdfplumber
+python-dotenv
