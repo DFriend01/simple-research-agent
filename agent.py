@@ -21,7 +21,7 @@ academic tone throughout. The final report should be comprehensive and well-stru
 
 MODEL_MAP = {
     "Claude": "anthropic:claude-sonnet-4-20250514",
-    "OpenAI": "openai:gpt-4o",
+    "OpenAI": "openai:o4-mini-2025-04-16",
     "Gemini": "google:gemini-2.0-flash",
 }
 
