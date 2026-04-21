@@ -20,7 +20,7 @@ def fetch_papers(query: str, max_results: int = 5) -> list[dict]:
     """
     os.makedirs(PAPERS_DIR, exist_ok=True)
 
-    client = arxiv.Client()
+    client = arxiv.Client(page_size=5 * max_results, delay_seconds=5)
     search = arxiv.Search(
         query=query,
         max_results=max_results,
@@ -37,14 +37,22 @@ def fetch_papers(query: str, max_results: int = 5) -> list[dict]:
         # Download PDF
         pdf_path = os.path.join(paper_dir, f"{arxiv_id}.pdf")
         if not os.path.exists(pdf_path):
-            paper.download_pdf(dirpath=paper_dir, filename=f"{arxiv_id}.pdf")
+            try:
+                paper.download_pdf(dirpath=paper_dir, filename=f"{arxiv_id}.pdf")
+            except:
+                print(f"Failed to download paper {paper.title} (ID: {arxiv_id})")
+                continue
 
         # Parse PDF text
         txt_path = os.path.join(paper_dir, f"{arxiv_id}.txt")
         if not os.path.exists(txt_path):
-            parsed_text = _parse_pdf(pdf_path)
-            with open(txt_path, "w", encoding="utf-8") as f:
-                f.write(parsed_text)
+            try:
+                parsed_text = _parse_pdf(pdf_path)
+                with open(txt_path, "w", encoding="utf-8") as f:
+                    f.write(parsed_text)
+            except:
+                print(f"Failed to parse paper {paper.title} (ID: {arxiv_id})")
+                continue
 
         results.append({
             "arxiv_id": arxiv_id,
